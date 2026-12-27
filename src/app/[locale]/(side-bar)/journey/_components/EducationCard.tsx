@@ -56,7 +56,7 @@ export default function EducationCard({
                      {education.fieldOfStudy}
                   </p>
                   {education.mention && (
-                     <div className="flex items-center gap-1 rtl:flex-row-reverse">
+                     <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rtl:flex-row-reverse">
                         <Award className="text-accent-active h-3 w-3 md:h-4 md:w-4" />
                         <span className="bg-accent-active/10 text-accent-active inline-flex items-center rounded-full text-xs font-medium md:text-sm">
                            {education.mention}

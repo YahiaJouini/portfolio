@@ -2,14 +2,16 @@ import { Education } from "../types"
 
 export default [
    {
-      degree: "National Diploma (in progress)",
-      fieldOfStudy: "Information Technology",
+      degree: "National Bachelor's Degree (Licence)",
+      fieldOfStudy: "Information Technology, Information Systems Development",
       institution:
          "Higher Institute of Technological Studies of Rades (ISET Rades)",
       institutionUrl: "https://www.isetr.rnu.tn",
       startDate: "2023-09",
+      endDate: "2026-07",
+      mention: "Highest Honours",
       description:
-         "Pursuing a 3-year higher education diploma focused on networking, databases, and software engineering. Expected graduation: July 2026.",
+         "Graduated in July 2026 with the mention Très Bien. My final-year average was 16.10/20, and my final-year project was graded 17.75/20. The program covered software engineering, databases, networking, and service-oriented architecture.",
    },
    {
       degree: "Certificate",

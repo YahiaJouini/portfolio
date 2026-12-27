@@ -1,8 +1,7 @@
-import ImageLoader from "@/components/global/ImageLoader"
 import ProjectVisibility from "@/components/global/ProjectVisibility"
 import { Link } from "@/i18n/navigation"
 import { generateDynamicMetadata } from "@/lib/dynamic-metadata"
-import { fullName, profileImage } from "@/messages/global"
+import { fullName } from "@/messages/global"
 import { ProjectService } from "@/services/project"
 import { Locale } from "@/types"
 import { readableISO } from "@/utils/format-date"
@@ -62,15 +61,7 @@ export default async function page({ params, searchParams }: Props) {
       <div className="mx-auto w-full">
          <div className="border-border-default mb-6 flex flex-col gap-4 border-b pb-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-               <div className="flex w-full items-start gap-3">
-                  <div className="ring-accent-border relative h-10 w-10 flex-shrink-0 rounded-full ring-2">
-                     <ImageLoader
-                        src={profileImage.src}
-                        alt={profileImage.alt[locale]}
-                        fill
-                        className="rounded-full object-cover"
-                     />
-                  </div>
+               <div className="flex w-full items-start">
                   <div className="flex flex-col">
                      <h1 className="text-text-primary text-xl font-bold sm:text-2xl md:text-3xl">
                         {project.title}

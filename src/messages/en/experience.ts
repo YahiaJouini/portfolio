@@ -7,8 +7,9 @@ export default [
       companyUrl: "https://www.sofrecom.com",
       location: "On-site",
       startDate: "2026-02",
+      endDate: "2026-05",
       description:
-         "Working on an AI-driven platform for career progression with a focus on backend development, data modeling, and application logic. Contributing to the design of services that process, store, and expose structured data to support platform features, while also building web-based interfaces connected to these systems. My work involves structuring data flows, implementing core business logic, and supporting reliable integration between backend components and the user-facing application.",
+         "Led the development of SofClimb, an AI-assisted internal mobility and project staffing platform, in a team of two. I wrote most of the code: the FastAPI and PostgreSQL backend, the pipeline that turns CVs into structured skill profiles, the staffing workflow, and the React interface for collaborators, talent managers, and administrators. The project was graded 17.75/20 as my final-year project.",
    },
    {
       jobTitle: "Fullstack Developer (Paid Collaboration)",

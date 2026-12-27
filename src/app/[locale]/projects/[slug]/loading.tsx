@@ -116,10 +116,7 @@ const ProjectPageSkeleton = () => {
          {/* Header Section */}
          <div className="border-border-default mb-6 flex flex-col gap-4 border-b pb-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-               <div className="flex items-center gap-3">
-                  <div className="ring-accent-border relative h-10 w-10 flex-shrink-0 rounded-full ring-2">
-                     <Skeleton className="h-full w-full rounded-full" />
-                  </div>
+               <div className="flex items-center">
                   <div className="flex flex-col">
                      <Skeleton className="mb-1 h-7 w-64 sm:h-8" />
                      <div className="mt-1 flex items-center gap-3">

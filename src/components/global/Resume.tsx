@@ -59,7 +59,7 @@ export default function Resume() {
                   >
                      <PDFViewer
                         title={t[locale].resume}
-                        resumeFile="/resume.pdf"
+                        resumeFile="/resume.pdf?v=2026-12"
                      />
                   </Suspense>
                )}

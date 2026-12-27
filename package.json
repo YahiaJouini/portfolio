@@ -7,11 +7,11 @@
       "dev": "next dev --turbopack",
       "build": "next build",
       "start": "next start",
-      "payload": "PAYLOAD_CONFIG_PATH=./payload.config.ts payload",
-      "db:generate": "payload migrate:create",
-      "db:migrate": "payload migrate",
+      "payload": "PAYLOAD_CONFIG_PATH=./payload.config.ts payload --disable-transpile",
+      "db:generate": "payload migrate:create --disable-transpile",
+      "db:migrate": "payload migrate --disable-transpile",
       "db:reset": "rm -rf data.db media migrations",
-      "generate:types": "payload generate:types",
+      "generate:types": "payload generate:types --disable-transpile",
       "lint": "next lint"
    },
    "dependencies": {

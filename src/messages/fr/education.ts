@@ -2,14 +2,17 @@ import { Education } from "../types"
 
 export default [
    {
-      degree: "Diplôme national (en cours)",
-      fieldOfStudy: "Technologies de l'information",
+      degree: "Licence Nationale",
+      fieldOfStudy:
+         "Technologies de l'informatique, parcours Développement des Systèmes d'Information (DSI)",
       institution:
          "Institut Supérieur des Études Technologiques de Radès (ISET Radès)",
       institutionUrl: "https://www.isetr.rnu.tn",
       startDate: "2023-09",
+      endDate: "2026-07",
+      mention: "Mention Très Bien",
       description:
-         "Je poursuis un diplôme national d'enseignement supérieur en 3 ans, axé sur les réseaux, les bases de données et l’ingénierie logicielle. Diplôme prévu : juillet 2026.",
+         "Diplômé en juillet 2026 avec la mention Très Bien. J'ai obtenu une moyenne de 16,10/20 en dernière année et la note de 17,75/20 pour mon projet de fin d'études. La formation portait sur l'ingénierie logicielle, les bases de données, les réseaux et l'architecture orientée services.",
    },
    {
       degree: "Certificat",

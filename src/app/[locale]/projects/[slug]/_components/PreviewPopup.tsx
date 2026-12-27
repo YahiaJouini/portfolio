@@ -1,6 +1,7 @@
 import ImageLoader from "@/components/global/ImageLoader"
 import {
    Dialog,
+   DialogClose,
    DialogContent,
    DialogDescription,
    DialogHeader,
@@ -10,6 +11,7 @@ import {
 import { cn } from "@/lib/utils"
 import { Project } from "@/payload-types"
 import { ViewportSize } from "@/types"
+import { XIcon } from "lucide-react"
 
 export default function PreviewPopup({
    media,
@@ -31,7 +33,7 @@ export default function PreviewPopup({
    const isPortrait =
       mediaWidth > 0 && mediaHeight > 0 && mediaHeight > mediaWidth
 
-   const getDesktopDimensions = () => {
+   const getDesktopWidth = () => {
       if (!mediaWidth || !mediaHeight || viewportSize.width === 0) {
          return {}
       }
@@ -40,16 +42,76 @@ export default function PreviewPopup({
       const maxWidth = Math.min(viewportSize.width * 0.7, 1200)
       const maxHeight = Math.min(viewportSize.height * 0.65, 800)
 
-      let width = Math.min(mediaWidth, maxWidth)
-      let height = width / aspectRatio
-
-      if (height > maxHeight) {
-         height = maxHeight
-         width = height * aspectRatio
-      }
-
-      return { width, height }
+      // height is left out so the popup hugs the caption and the media
+      return { width: Math.min(mediaWidth, maxWidth, maxHeight * aspectRatio) }
    }
+
+   const popup = (
+      <DialogContent
+         style={isMobile ? undefined : getDesktopWidth()}
+         showCloseButton={false}
+         className={cn(
+            "flex max-h-[85vh] flex-col gap-2 border-none p-3",
+            isMobile ? "w-[95vw] max-w-none" : "w-full sm:max-w-none",
+            !title && "p-0",
+         )}
+      >
+         <div
+            className={cn(
+               "flex flex-shrink-0 items-start gap-2",
+               !title && "absolute end-2 top-2 z-10",
+            )}
+         >
+            <DialogHeader
+               className={cn(
+                  "min-w-0 flex-1 gap-1 text-start sm:text-start",
+                  !title && "sr-only",
+               )}
+            >
+               <DialogTitle className="[unicode-bidi:plaintext]">
+                  {title || image.alt}
+               </DialogTitle>
+               {description && (
+                  <DialogDescription className="[unicode-bidi:plaintext]">
+                     {description}
+                  </DialogDescription>
+               )}
+            </DialogHeader>
+            <DialogClose
+               aria-label="Close preview"
+               className="bg-button hover:bg-hover border-border-default text-text-primary center size-8 flex-shrink-0 rounded-md border transition-colors"
+            >
+               <XIcon className="size-4" />
+            </DialogClose>
+         </div>
+         <div
+            className="relative min-h-0 w-full overflow-hidden rounded-lg"
+            style={{
+               aspectRatio:
+                  mediaWidth && mediaHeight
+                     ? `${mediaWidth}/${mediaHeight}`
+                     : "16/9",
+            }}
+         >
+            {isVideo ? (
+               <video
+                  src={image.url}
+                  controls
+                  playsInline
+                  className="h-full w-full object-contain"
+               />
+            ) : (
+               <ImageLoader
+                  src={image.url}
+                  alt={image.alt}
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 95vw, 70vw"
+               />
+            )}
+         </div>
+      </DialogContent>
+   )
 
    if (isVideo) {
       return (
@@ -77,44 +139,7 @@ export default function PreviewPopup({
                   </div>
                </div>
             </DialogTrigger>
-            <DialogContent
-               style={isMobile ? undefined : getDesktopDimensions()}
-               showCloseButton={false}
-               className={cn(
-                  "flex max-h-[85vh] flex-col border-none",
-                  isMobile
-                     ? "max-h-none w-[95vw] max-w-none"
-                     : "w-full sm:max-w-none",
-                  !title && "p-0",
-               )}
-            >
-               <DialogHeader
-                  className={cn(!title && "hidden", "flex-shrink-0")}
-               >
-                  <DialogTitle>{title}</DialogTitle>
-                  {description && (
-                     <DialogDescription className="text-text-secondary">
-                        {description}
-                     </DialogDescription>
-                  )}
-               </DialogHeader>
-               <div
-                  className="relative w-full flex-1 overflow-hidden rounded-lg"
-                  style={{
-                     aspectRatio:
-                        mediaWidth && mediaHeight
-                           ? `${mediaWidth}/${mediaHeight}`
-                           : "16/9",
-                  }}
-               >
-                  <video
-                     src={image.url}
-                     controls
-                     playsInline
-                     className="h-full w-full object-contain"
-                  />
-               </div>
-            </DialogContent>
+            {popup}
          </Dialog>
       )
    }
@@ -130,43 +155,7 @@ export default function PreviewPopup({
                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
          </DialogTrigger>
-         <DialogContent
-            style={isMobile ? undefined : getDesktopDimensions()}
-            showCloseButton={false}
-            className={cn(
-               "flex max-h-[85vh] flex-col border-none",
-               isMobile
-                  ? "max-h-none w-[95vw] max-w-none"
-                  : "w-full sm:max-w-none",
-               !title && "p-0",
-            )}
-         >
-            <DialogHeader className={cn(!title && "hidden", "flex-shrink-0")}>
-               <DialogTitle>{title}</DialogTitle>
-               {description && (
-                  <DialogDescription className="text-text-secondary">
-                     {description}
-                  </DialogDescription>
-               )}
-            </DialogHeader>
-            <div
-               className="relative w-full flex-1 overflow-hidden rounded-lg"
-               style={{
-                  aspectRatio:
-                     image.width && image.height
-                        ? `${image.width}/${image.height}`
-                        : "16/9",
-               }}
-            >
-               <ImageLoader
-                  src={image.url}
-                  alt={image.alt}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 95vw, 70vw"
-               />
-            </div>
-         </DialogContent>
+         {popup}
       </Dialog>
    )
 }

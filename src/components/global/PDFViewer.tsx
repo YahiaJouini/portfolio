@@ -1,6 +1,5 @@
 "use client"
 
-import { Link } from "@/i18n/navigation"
 import { ChevronLeft, ChevronRight, Download, FileText } from "lucide-react"
 import { memo, useEffect, useState } from "react"
 import { Document, Page } from "react-pdf"
@@ -74,7 +73,7 @@ function PDFViewer({ resumeFile, title }: PDFViewerProps) {
                      {title}
                   </span>
                </div>
-               <Link
+               <a
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Download ${title}`}
@@ -84,7 +83,7 @@ function PDFViewer({ resumeFile, title }: PDFViewerProps) {
                >
                   <Download className="h-4 w-4" />
                   {resolvedLayout.download}
-               </Link>
+               </a>
             </div>
          </div>
 
@@ -111,7 +110,7 @@ function PDFViewer({ resumeFile, title }: PDFViewerProps) {
                               {messages[locale].error}
                            </p>
 
-                           <Link
+                           <a
                               aria-label={`Download ${title}`}
                               href={resumeFile}
                               target="_blank"
@@ -120,7 +119,7 @@ function PDFViewer({ resumeFile, title }: PDFViewerProps) {
                            >
                               <Download className="h-4 w-4" />
                               {resolvedLayout.download}
-                           </Link>
+                           </a>
                         </div>
                      </div>
                   }
