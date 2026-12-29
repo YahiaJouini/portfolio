@@ -1,47 +1,58 @@
+import { contactSchema } from "@/schemas/contact"
+import { escapeHtml } from "@/utils/escape-html"
+import { isRateLimited } from "@/utils/rate-limit"
 import { Resend } from "resend"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
-export async function POST(req: Request) {
-   try {
-      const { name, email, message } = await req.json()
+const MAX_BODY_LENGTH = 50_000
 
-      const { error: sendError } = await resend.emails.send({
-         from: "Portfolio Contact <no-reply@yahiajouini.dev>",
+const errorResponse = (error: string, status: number) =>
+   Response.json({ error }, { status })
+
+export async function POST(req: Request) {
+   // set by nginx, visitors can't override it
+   const ip = req.headers.get("x-real-ip") ?? "unknown"
+   if (isRateLimited(ip)) return errorResponse("rate_limited", 429)
+
+   let body: unknown
+   try {
+      const text = await req.text()
+      if (text.length > MAX_BODY_LENGTH) {
+         return errorResponse("invalid_input", 413)
+      }
+      body = JSON.parse(text)
+   } catch {
+      return errorResponse("invalid_input", 400)
+   }
+
+   const parsed = contactSchema().safeParse(body)
+   if (!parsed.success) return errorResponse("invalid_input", 400)
+
+   const { name, email, message, extraNote } = parsed.data
+
+   // hidden field, only bots fill it: pretend it worked
+   if (extraNote) return Response.json({ success: true })
+
+   try {
+      const { error } = await resend.emails.send({
+         from: "Portfolio Contact <contact@yahiajouini.me>",
          to: "jouiniyahya117@gmail.com",
-         subject: `📩 New Contact Form Submission from ${name}`,
+         replyTo: email,
+         subject: `New message from ${name.replace(/\s+/g, " ")}`,
          html: `
             <h2>New Message from Portfolio</h2>
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
             <p><strong>Message:</strong></p>
-            <p>${message}</p>
+            <p style="white-space: pre-wrap">${escapeHtml(message)}</p>
       `,
       })
-      console.log(sendError)
-      if (sendError) throw new Error("Email sending failed")
+      if (error) throw new Error(`${error.name}: ${error.message}`)
 
-      const { error: clientError } = await resend.emails.send({
-         from: "Yahia Jouini <no-reply@yahiajouini.dev>",
-         to: email,
-         subject: "Thanks for reaching out! 🙌",
-         html: `
-            <p>Hi ${name},</p>
-            <p>Thanks for contacting me via my portfolio website.</p>
-            <p>I’ve received your message and will get back to you as soon as possible.</p>
-            <p>Best regards,<br><strong>Yahia Jouini</strong></p>
-      `,
-      })
-      console.log(clientError)
-      if (clientError) throw new Error("Confirmation email sending failed")
-
-      return new Response(JSON.stringify({ success: true }), { status: 200 })
-   } catch (error: any) {
-      return new Response(
-         JSON.stringify({ error: error?.message ?? "Email sending failed" }),
-         {
-            status: 500,
-         },
-      )
+      return Response.json({ success: true })
+   } catch (err) {
+      console.error("contact email failed:", err)
+      return errorResponse("send_failed", 502)
    }
 }

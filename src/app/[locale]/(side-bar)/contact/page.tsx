@@ -22,6 +22,7 @@ export default function Page() {
          email: "",
          message: "",
          name: "",
+         extraNote: "",
       },
    })
 
@@ -35,17 +36,21 @@ export default function Page() {
             body: JSON.stringify(values),
          })
 
-         const data = await res.json()
-
          if (!res.ok) {
-            throw new Error(data.message || data.errorMessage)
+            toast.error(content.errorMessage, {
+               description:
+                  res.status === 429
+                     ? content.rateLimitMessage
+                     : content.sendFailedMessage,
+            })
+            return
          }
 
-         toast.success(data.message || content.successMessage)
+         toast.success(content.successMessage)
          form.reset()
-      } catch (err: any) {
+      } catch {
          toast.error(content.errorMessage, {
-            description: err?.message ?? content.errorMessage,
+            description: content.sendFailedMessage,
          })
       }
    }
@@ -86,6 +91,15 @@ export default function Page() {
                      )}
                   />
                ))}
+
+               <div className="hidden" aria-hidden="true">
+                  <input
+                     {...form.register("extraNote")}
+                     type="text"
+                     tabIndex={-1}
+                     autoComplete="off"
+                  />
+               </div>
 
                <button
                   aria-label="Submit contact form"

@@ -88,6 +88,8 @@ export type ContactPage = Record<
       submitButton: string
       successMessage: string
       errorMessage: string
+      rateLimitMessage: string
+      sendFailedMessage: string
       alternative: string
    }
 >
