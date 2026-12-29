@@ -33,10 +33,10 @@ export default [
       degree: "Baccalauréat",
       fieldOfStudy: "Informatique",
       institution: "Lycée Route De La Plage Soliman",
-      startDate: "2022-09",
+      startDate: "2019-09",
       endDate: "2023-06",
-      mention: "Excellent",
+      mention: "Mention Très Bien",
       description:
-         "Diplômé avec la mention Excellent en informatique, avec de solides bases en mathématiques, physique, algorithmique et programmation.",
+         "Diplômé avec la mention Très Bien en informatique, avec de solides bases en mathématiques, physique, algorithmique et programmation.",
    },
 ] satisfies Array<Education>

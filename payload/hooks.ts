@@ -61,13 +61,11 @@ export const clearCacheHook: CollectionAfterChangeHook<
                locale:
                   validLocale(locale) && locale !== "all" ? locale : undefined,
             })
-            revalidatePath("/projects", "page")
          } else if (collectionSlug === "blog") {
             BlogService.clearCache()
-            revalidatePath("/blogs", "page")
          }
-         // because blogs and services both are displayed on home page
-         revalidatePath("/", "page")
+         // every page, in every language
+         revalidatePath("/", "layout")
          console.log(`✅ ${collectionSlug} caches cleared successfully`)
       } catch (err) {
          console.error(`Failed to clear ${collectionSlug} caches:`, err)
@@ -82,12 +80,10 @@ export const clearCacheOnDeleteHook: CollectionAfterDeleteHook<
    try {
       if (collectionSlug === "projects") {
          ProjectService.clearProjectsListCache()
-         revalidatePath("/projects", "page")
       } else if (collectionSlug === "blog") {
          BlogService.clearCache()
-         revalidatePath("/blogs", "page")
       }
-      revalidatePath("/", "page")
+      revalidatePath("/", "layout")
       console.log(`✅ ${collectionSlug} caches cleared successfully`)
    } catch (err) {
       console.error(`Failed to clear ${collectionSlug} caches:`, err)

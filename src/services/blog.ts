@@ -86,7 +86,7 @@ export class BlogService {
             title: true,
             pinned: true,
          },
-         sort: ["pinned", "-createdAt"],
+         sort: "-createdAt",
          locale,
       })
       return blogs

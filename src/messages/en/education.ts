@@ -32,10 +32,10 @@ export default [
       degree: "Baccalauréat",
       fieldOfStudy: "Computer Science",
       institution: "Lycée Route De La Plage Soliman",
-      startDate: "2022-09",
+      startDate: "2019-09",
       endDate: "2023-06",
-      mention: "Excellent",
+      mention: "Highest Honours",
       description:
-         "Graduated with highest honors in Computer Science, with a strong foundation in mathematics, physics, algorithms, and programming.",
+         "Graduated with Highest Honours in Computer Science, with a strong foundation in mathematics, physics, algorithms, and programming.",
    },
 ] satisfies Array<Education>
