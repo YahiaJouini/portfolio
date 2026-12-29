@@ -3,9 +3,10 @@ import { Education } from "../types"
 export default [
    {
       degree: "National Bachelor's Degree (Licence)",
-      fieldOfStudy: "Information Technology, Information Systems Development",
+      fieldOfStudy:
+         "Computer Science Technology, Development of Information Systems",
       institution:
-         "Higher Institute of Technological Studies of Rades (ISET Rades)",
+         "Higher Institute of Technological Studies of Radès (ISET Radès)",
       institutionUrl: "https://www.isetr.rnu.tn",
       startDate: "2023-09",
       endDate: "2026-07",
@@ -19,7 +20,7 @@ export default [
       institution: "Coding Dojo",
       institutionUrl: "https://www.codingdojo.com",
       startDate: "2023-09",
-      endDate: "2024-01",
+      endDate: "2023-12",
       description:
          "Completed an intensive online software development bootcamp focused on fullstack web technologies, clean code principles, and agile workflows. Gained hands-on experience building real-world apps under tight deadlines.",
       certification: {

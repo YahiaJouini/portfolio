@@ -20,7 +20,7 @@ export default [
       institution: "Coding Dojo",
       institutionUrl: "https://www.codingdojo.com",
       startDate: "2023-09",
-      endDate: "2024-01",
+      endDate: "2023-12",
       description:
          "J’ai suivi un bootcamp intensif en ligne en développement logiciel, centré sur les technologies web fullstack, les principes de clean code et les méthodes de travail agiles. J’y ai acquis une expérience pratique à travers la réalisation d’applications dans des délais serrés.",
       certification: {

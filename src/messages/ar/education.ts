@@ -18,7 +18,7 @@ export default [
       institution: "Coding Dojo",
       institutionUrl: "https://www.codingdojo.com",
       startDate: "2023-09",
-      endDate: "2024-01",
+      endDate: "2023-12",
       description:
          "أتممت برنامجاً تدريبياً مكثفاً عبر الإنترنت في تطوير البرمجيات يركّز على تقنيات الويب الشاملة، ومبادئ كتابة الكود النظيف، وأساليب العمل الرشيق (Agile). اكتسبت من خلاله خبرة عملية في بناء تطبيقات حقيقية ضمن مهل زمنية ضيّقة.",
       certification: {
