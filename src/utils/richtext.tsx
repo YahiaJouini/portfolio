@@ -3,6 +3,47 @@ import Seperator from "@/components/global/Seperator"
 import { Link } from "@/i18n/navigation"
 import { JSXConvertersFunction } from "@payloadcms/richtext-lexical/react"
 
+type TextNode = {
+   type: string
+   text?: string
+   format?: unknown
+   children?: TextNode[]
+}
+
+const IS_CODE = 16
+
+const toPlainText = (nodes: TextNode[]): string =>
+   nodes
+      .map((node) => {
+         if (node.type === "linebreak") return "\n"
+         return node.text ?? toPlainText(node.children ?? [])
+      })
+      .join("")
+
+// the editor saves code blocks as paragraphs where all the text is inline code
+// urls inside them are turned into links automatically, so links are allowed
+const isCodeParagraph = (nodes: TextNode[]) => {
+   const texts = nodes.filter(
+      (node) => node.type === "text" && node.text?.trim(),
+   )
+   return (
+      texts.length > 0 &&
+      texts.every((node) => Number(node.format) & IS_CODE) &&
+      nodes.every((node) =>
+         ["text", "linebreak", "link", "autolink"].includes(node.type),
+      )
+   )
+}
+
+// code is always left to right, even on arabic pages
+function CodeBlock({ code }: { code: string }) {
+   return (
+      <pre className="bg-tertiary border-border-default text-text-primary my-4 overflow-x-auto rounded-lg border px-4 py-3 text-left! font-mono text-xs leading-relaxed [direction:ltr]! sm:my-5 sm:text-sm lg:text-[13px] 2xl:text-sm [&::-webkit-scrollbar]:h-1 [&::-webkit-scrollbar-track]:bg-transparent">
+         <code className="text-left! [direction:ltr]!">{code.trim()}</code>
+      </pre>
+   )
+}
+
 export const customConverters: JSXConvertersFunction = ({
    defaultConverters,
 }) => ({
@@ -58,6 +99,9 @@ export const customConverters: JSXConvertersFunction = ({
    },
 
    paragraph: ({ node, nodesToJSX }) => {
+      const nodes = node.children as TextNode[]
+      if (isCodeParagraph(nodes)) return <CodeBlock code={toPlainText(nodes)} />
+
       const children = nodesToJSX({ nodes: node.children })
       return (
          <p className="mb-2 text-sm leading-relaxed sm:mb-3 sm:text-base lg:text-[15px] 2xl:mb-3 2xl:text-base 2xl:leading-relaxed">
@@ -115,20 +159,9 @@ export const customConverters: JSXConvertersFunction = ({
 
    horizontalrule: () => <Seperator className="my-6 sm:my-8 lg:my-7" />,
 
-   code: ({ node, nodesToJSX }) => {
-      const children = nodesToJSX({ nodes: node.children })
-      const language = node.language
-      return (
-         <pre className="bg-hover-2 mb-4 overflow-x-auto rounded-lg border p-3 sm:mb-6 sm:p-4 lg:mb-5 2xl:mb-6 2xl:p-4">
-            {language}
-            <code
-               className={`${language ? `language-${language}` : ""} bg-hover-2 block overflow-x-auto rounded-lg font-mono text-xs sm:text-sm lg:text-[13px] 2xl:text-sm`}
-            >
-               {children}
-            </code>
-         </pre>
-      )
-   },
+   code: ({ node }) => (
+      <CodeBlock code={toPlainText(node.children as TextNode[])} />
+   ),
 
    text: ({ node }) => {
       let content: React.ReactNode = node.text
